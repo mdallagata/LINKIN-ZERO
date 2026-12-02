@@ -1,0 +1,22 @@
+/* El filtro del graffiti (contorno y bloque rojo) va en el envoltorio: no
+   puede estar en el mismo elemento que la máscara. */
+.ink {
+  --step: 1px;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 3rem;
+  color: var(--ink);
+  filter: drop-shadow(2px 0 0 var(--ink-dark)) drop-shadow(-2px 0 0 var(--ink-dark)) drop-shadow(0 2px 0 var(--ink-dark)) drop-shadow(0 -2px 0 var(--ink-dark))
+    drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red))
+    drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(1px 1px 0 var(--ink-dark));
+}
+
+/* zero-mark.svg: viewBox de 180 × 145. */
+.mark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 180 / 145;
+  background: currentColor;
+  -webkit-mask: url("/icons/zero-mark.svg") center / contain no-repeat;
+  mask: url("/icons/zero-mark.svg") center / contain no-repeat;
+}

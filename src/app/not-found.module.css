@@ -4,10 +4,19 @@
   padding-bottom: var(--section-space);
 }
 
+/* "4Ø4": el cero es la Ø del logo. */
 .errorCode {
+  display: flex;
+  align-items: center;
+  gap: 0.05em;
   margin: 0;
   font-size: clamp(6rem, 18vw, 14rem);
   line-height: 0.86;
+}
+
+.zero {
+  --step: 2px;
+  width: 0.95em;
 }
 
 .errorTitle {

@@ -1,4 +1,4 @@
-// Sirve el sitio exportado (out/) como Cloudflare: /members → members.html y
+// Sirve el sitio exportado (out/) como Cloudflare: /shows → shows.html y
 // las rutas que no existen devuelven 404.html con status 404.
 // Uso: node tests/serve.mjs <puerto>
 import { createServer } from "node:http";

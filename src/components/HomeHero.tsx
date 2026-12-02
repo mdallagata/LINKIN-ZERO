@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { SiInstagram } from "react-icons/si";
 import HeroImage from "@/components/HeroImage";
+import Logo from "@/components/Logo";
 import { BAND_LOCATION, BAND_NAME, BAND_TAGLINE, COMMUNITY_NAME, COMMUNITY_URL } from "@/data/band";
 import { BOOKING_LINK } from "@/data/nav";
 import type { Show } from "@/data/shows";
@@ -10,25 +11,25 @@ import { UPCOMING_SHOWS } from "@/lib/shows";
 import { cx } from "@/lib/cx";
 import styles from "./HomeHero.module.css";
 
-// Hero de la home: foto a pantalla completa, el nombre de la banda enorme (el
-// h1) y, abajo de todo, la próxima fecha y la invitación a la comunidad, para
+// Hero de la home: foto a pantalla completa con manchas rojas, el logo enorme
+// (el h1, con el nombre en texto oculto) dentro de un visor de cámara y, abajo
+// de todo, la próxima fecha como un ticket y la invitación a la comunidad, para
 // que se vean sin scrollear.
 export default function HomeHero(): ReactNode {
   const next: Show | undefined = UPCOMING_SHOWS[0];
-  // La Ø final va en el color de marca.
-  const wordmarkStart: string = BAND_NAME.slice(0, -1);
-  const wordmarkEnd: string = BAND_NAME.slice(-1);
 
   return (
     <section className={styles.hero}>
       <HeroImage src="/images/show-hero.webp" position="26%" className={styles.shade} />
       <div className={cx("page-container", styles.content)}>
         <p className={styles.tagline}>
-          {BAND_TAGLINE} · {BAND_LOCATION}
+          <span className="bracketed">{BAND_TAGLINE}</span> {BAND_LOCATION}
         </p>
         <h1 className={styles.wordmark}>
-          {wordmarkStart}
-          <span className={styles.wordmarkEnd}>{wordmarkEnd}</span>
+          <span className="visually-hidden">{BAND_NAME}</span>
+          <span className={styles.logoInk}>
+            <Logo className={styles.logo} />
+          </span>
         </h1>
         {next ? <NextShow show={next} /> : <NoUpcomingShows />}
         <CommunityInvite />

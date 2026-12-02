@@ -5,7 +5,7 @@ export type NavLink = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Shows", href: "/shows" },
-  { label: "Integrantes", href: "/members" },
+  { label: "Integrantes", href: "/#integrantes" },
 ];
 
 /** Botón destacado del menú: lleva a la sección de contrataciones de la home. */

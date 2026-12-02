@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import FadeInImage from "@/components/FadeInImage";
 import type { Member } from "@/data/members";
 import { MEMBERS } from "@/data/members";
@@ -7,15 +6,15 @@ import { instagramHandle } from "@/lib/instagram-handle";
 import { cx } from "@/lib/cx";
 import styles from "./MemberGrid.module.css";
 
-/** Home: los integrantes en una grilla de retratos (el detalle, en /members). */
+/** Home: los integrantes en una grilla de retratos. */
 export default function MemberGrid(): ReactNode {
   return (
-    <section id="integrantes" className="page-container section">
+    <section id="integrantes" className="page-container section pt-0">
       <div className="section-header">
-        <h2>Integrantes</h2>
-        <Link href="/members" className="text-link">
-          Conocé a la banda →
-        </Link>
+        <div>
+          <p className="eyebrow">La banda</p>
+          <h2>Integrantes</h2>
+        </div>
       </div>
       <ul className={styles.grid}>
         {MEMBERS.map((member: Member) => (

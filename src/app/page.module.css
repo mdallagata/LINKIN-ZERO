@@ -1,33 +1,59 @@
-/* Quiénes somos: la frase grande a la izquierda; descripción y datos rápidos a la derecha. */
-/* Va pegada al hero, que ya cierra con su propio espacio abajo: menos aire arriba que las demás secciones. */
+/* Quiénes somos: el eyebrow arriba de todo; debajo, a la izquierda la frase,
+   la descripción y los datos rápidos, y a la derecha el video en vivo (el
+   reel de Instagram), que arranca a la misma altura que la frase. En celular
+   el video va abajo. Va pegada al hero, que ya cierra con su propio espacio
+   abajo: menos aire arriba que las demás secciones. */
 .about {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem clamp(3rem, 7vw, 6rem);
   padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  padding-bottom: 0;
 }
 
-.aboutLead {
-  flex: 1 1 30rem;
+.aboutEyebrow {
+  margin-bottom: -1.75rem;
+}
+
+@media (min-width: 992px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: start;
+  }
+
+  .aboutEyebrow {
+    grid-column: 1 / -1;
+  }
+}
+
+.aboutMain {
   min-width: 0;
 }
 
 .statement {
-  max-width: 9ch;
-  font-size: clamp(3rem, 6.6vw, 6.25rem);
-  line-height: 0.92;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 0.95;
+  text-wrap: balance;
 }
 
-.aboutBody {
-  flex: 1 1 24rem;
-  min-width: 0;
+.aboutMain .description {
+  max-width: 60ch;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-@media (min-width: 992px) {
-  .aboutBody {
-    padding-top: 2.75rem;
-  }
+/* El link va centrado debajo del video (el embed tiene su propio ancho). */
+.aboutVideo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.aboutVideo > :first-child {
+  width: 100%;
 }
 
 .description {
@@ -41,17 +67,19 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 2rem;
-  margin: 2.75rem 0 0;
+  max-width: 40rem;
+  margin: 2rem 0 0;
 }
 
 .fact {
   padding-block: 1.1rem;
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
 }
 
 .fact dt {
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-stretch: 62%;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -61,27 +89,4 @@
   margin: 0.35rem 0 0;
   font-size: 1.0625rem;
   font-weight: 600;
-}
-
-/* En vivo: el reel de Instagram al lado de un texto corto. */
-.live {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3rem clamp(3rem, 8vw, 8rem);
-  padding-top: 0;
-}
-
-.liveText {
-  flex: 1 1 22rem;
-  min-width: 0;
-}
-
-.liveText .description {
-  margin: 1.5rem 0 1rem;
-}
-
-.liveEmbed {
-  flex: 0 1 400px;
-  margin-inline: auto;
 }

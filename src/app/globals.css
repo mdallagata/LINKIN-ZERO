@@ -1,18 +1,26 @@
 :root {
-  /* --brand (cadetblue) sale del Sass: es el único acento y nunca brilla. */
-  --bg: #0b0b0b;
+  /* Estética Reanimation: verde militar sucio, texto hueso, amarillo (--brand,
+     sale del Sass) para etiquetas, números y links, y rojo para los bloques:
+     títulos de sección, botones, ticket, sello y contrataciones. Nada brilla. */
+  --bg: #1b2014;
   --ink: #ecebe6;
-  /* neutral secondary text — not brand-tinted, so brand color stays meaningful */
-  --ink-2: #a3a29d;
+  /* texto secundario: gris verdoso, sin el color de marca */
+  --ink-2: #a8ab9b;
   /* párrafos largos: un poco más suaves que los títulos */
-  --ink-soft: rgba(236, 235, 230, 0.78);
+  --ink-soft: rgba(236, 235, 230, 0.8);
   /* fondo de las fotos mientras cargan */
-  --surface-2: #151515;
-  --hairline: rgba(236, 235, 230, 0.14);
-  /* Las fotos de la página van en blanco y negro: cada una viene con la luz de
-     color de su boliche. Las galerías, los modales y las miniaturas de los
-     shows (Fechas en la home y /shows) las muestran en color. */
-  --photo-filter: grayscale(1) contrast(1.12) brightness(0.92);
+  --surface-2: #252b1c;
+  --hairline: rgba(236, 235, 230, 0.16);
+  /* Líneas punteadas entre filas, como el tracklist del CD. */
+  --rule: 2px dotted rgba(236, 235, 230, 0.3);
+  /* Rojo de los bloques. Texto hueso encima (4.8:1); el texto negro solo en
+     títulos grandes (3.5:1). Nunca texto rojo chico sobre el fondo verde. */
+  --red: #c8202a;
+  --ink-dark: #0b0b0b;
+  /* Las fotos de la página van en blanco y negro, duras, como fotocopia: cada
+     una viene con la luz de color de su boliche. Las galerías, los modales y
+     las miniaturas de los shows (Fechas en la home y /shows) las muestran en color. */
+  --photo-filter: grayscale(1) contrast(1.28) brightness(0.86);
   --gutter: clamp(1.25rem, 5.5vw, 5rem);
   --section-space: clamp(5.5rem, 10vw, 9.5rem);
   --nav-height: 76px;
@@ -29,10 +37,43 @@ html {
    página lo corta más seguido (ver useScrollToHash en src/lib/scroll.ts).
    Los scrolls animados (Contratar, Volver arriba) los hace el JS con scrollBehavior(). */
 
+/* El fondo de toda la página es una pared sucia: manchas, hexágonos, rayones de
+   lápiz y salpicaduras de spray (public/textures/, ver
+   scripts/generate-textures.sh). Se mueve con el scroll. */
 body {
-  background: var(--bg);
+  position: relative;
+  background-color: var(--bg);
+  background-image: url("/textures/splatter.svg"), url("/textures/scratches.svg"), url("/textures/hex.svg"), url("/textures/grime.webp");
+  background-size:
+    1000px 1000px,
+    1200px 1200px,
+    79.7px 138px,
+    1024px 1024px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Grano y líneas de escaneo (como un VHS) sobre toda la pantalla, fotos
+   incluidas. Fijo, sin eventos del mouse. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-image: url("/textures/grain.png"), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 4px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Corchetes amarillos alrededor de un texto, como los títulos de Reanimation. */
+.bracketed::before {
+  content: "[";
+  color: var(--brand);
+}
+
+.bracketed::after {
+  content: "]";
+  color: var(--brand);
 }
 
 /* En celular la barra de contratación tapa el final de la página. */
@@ -64,20 +105,49 @@ main {
 }
 
 /* Type scale — one h1 per page (page title), h2 for section headings, h3 for
-   rows and cards. Anton is display-only (single weight, gets cramped below
-   ~28px); Archivo carries small headings and all UI/body text. */
+   rows and cards. Títulos en Archivo condensada (font-stretch 62%), itálica y
+   pesada, como los flyers; Anton queda para las fechas. Archivo normal para
+   los títulos chicos y todo el texto. Los títulos van limpios: la suciedad
+   está en el fondo, no en las letras. */
 h1,
 h2 {
-  font-family: var(--font-heading), sans-serif;
-  font-weight: 400;
+  font-family: var(--font-body), sans-serif;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-style: italic;
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: -0.005em;
 }
 
 h2 {
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 0.95;
   margin: 0;
+}
+
+/* Título de sección como placa roja con corchetes, como [REANIMATION] en el
+   librillo: texto negro, borde hueso y un filete del color del fondo entre
+   los dos. */
+.plate,
+.section-header h2 {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.1em 0.3em 0.04em 0.22em;
+  border: 3px solid var(--ink);
+  background: var(--red);
+  box-shadow: inset 0 0 0 5px var(--bg);
+  color: var(--ink-dark);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+}
+
+.plate::before,
+.section-header h2::before {
+  content: "[";
+}
+
+.plate::after,
+.section-header h2::after {
+  content: "]";
 }
 
 h3,
@@ -109,12 +179,13 @@ h4 {
   margin-bottom: 2.5rem;
 }
 
-/* Etiqueta chica arriba de un título. */
+/* Etiqueta chica arriba de un título, en amarillo condensado. */
 .eyebrow {
   margin: 0 0 1.25rem;
-  font-size: 0.8125rem;
+  font-size: 1rem;
+  font-stretch: 62%;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand);
 }
@@ -145,6 +216,27 @@ h4 {
   color: var(--brand);
 }
 
+/* El link de al lado de un título de sección, entre corchetes: [Historial completo →]. */
+.section-header .text-link {
+  font-size: 1.125rem;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.section-header .text-link::before {
+  content: "[";
+  color: var(--brand);
+}
+
+.section-header .text-link::after {
+  content: "]";
+  color: var(--brand);
+}
+
 .photo-bw {
   filter: var(--photo-filter);
 }
@@ -167,7 +259,7 @@ h4 {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--brand);
+  background: var(--red);
   mix-blend-mode: color;
   opacity: 0;
   pointer-events: none;
@@ -271,9 +363,10 @@ h4 {
   }
 }
 
-/* Botones: rectos, en mayúsculas. --solid (fondo de marca), --outline (borde
-   claro), --dark/--dark-outline (sobre el bloque de marca), --icon (cuadrado,
-   solo un ícono). */
+/* Botones: rectos, en mayúsculas condensadas. --solid (rojo, el de
+   Contratar), --outline (borde claro), --dark/--dark-outline (sobre el bloque
+   rojo de contrataciones), --icon (cuadrado, solo un ícono). Al pasar el
+   mouse los llenos se vuelven amarillos. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -283,9 +376,10 @@ h4 {
   padding: 0 1.4rem;
   border: 1px solid transparent;
   border-radius: 0;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
+  font-stretch: 62%;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -302,13 +396,13 @@ h4 {
 }
 
 .button--solid {
-  background: var(--brand);
-  color: var(--bg);
+  background: var(--red);
+  color: var(--ink);
 }
 
 .button--solid:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--brand);
+  color: var(--ink-dark);
 }
 
 .button--outline {
@@ -320,34 +414,34 @@ h4 {
 .button--outline:hover {
   border-color: var(--ink);
   background: var(--ink);
-  color: var(--bg);
+  color: var(--ink-dark);
 }
 
 .button--dark {
-  background: var(--bg);
+  background: var(--ink-dark);
   color: var(--ink);
 }
 
 .button--dark:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--brand);
+  color: var(--ink-dark);
 }
 
 .button--dark-outline {
-  border: 2px solid var(--bg);
+  border: 2px solid var(--ink);
   background: transparent;
-  color: var(--bg);
+  color: var(--ink);
 }
 
 .button--dark-outline:hover {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-dark);
 }
 
 .button--large {
   min-height: 56px;
   padding: 0 1.75rem;
-  font-size: 1rem;
+  font-size: 1.1875rem;
 }
 
 .button--icon {

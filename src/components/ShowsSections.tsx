@@ -189,10 +189,13 @@ function ShowRow({ show, upcoming }: { show: Show; upcoming: boolean }): ReactNo
 export function ShowListSection(): ReactNode {
   const past: Show[] = PAST_SHOWS.slice(0, HOME_PAST_SHOWS);
   return (
-    <section id="fechas" className="page-container section">
+    <section id="fechas" className={cx("page-container section", styles.listSection)}>
       <UpcomingShowsJsonLd />
       <div className="section-header">
-        <h2>Fechas</h2>
+        <div>
+          <p className="eyebrow">Dónde tocamos</p>
+          <h2>Shows</h2>
+        </div>
         <Link href="/shows" className="text-link">
           Historial completo →
         </Link>
@@ -277,7 +280,7 @@ export function UpcomingShowsSection(): ReactNode {
   return (
     <section id="proximo" className={cx("page-container section", styles.upcomingSection)}>
       <UpcomingShowsJsonLd />
-      <h2 className={styles.sectionTitle}>{UPCOMING_SHOWS.length > 1 ? "Próximos shows" : "Próximo show"}</h2>
+      <h2 className={cx("plate", styles.sectionTitle)}>{UPCOMING_SHOWS.length > 1 ? "Próximos shows" : "Próximo show"}</h2>
       {UPCOMING_SHOWS.length === 0 ? (
         <div className={styles.empty}>
           <p className="mb-0">No hay fechas confirmadas en este momento.</p>
@@ -329,10 +332,15 @@ export function PastShowsSection(): ReactNode {
   const byYear: Map<string, Show[]> = Map.groupBy(PAST_SHOWS, (show: Show): string => show.date.slice(0, 4));
   return (
     <section id="shows-anteriores" className="page-container section pt-0">
-      <h2 className={styles.sectionTitle}>Shows anteriores</h2>
+      <h2 className={cx("plate", styles.sectionTitle)}>Shows anteriores</h2>
       {Array.from(byYear.entries()).map(([year, shows]: [string, Show[]]) => (
         <div key={year} className={styles.year}>
-          <h3 className={styles.yearTitle}>{year}</h3>
+          <div className={styles.yearHead}>
+            <h3 className={styles.yearTitle}>{year}</h3>
+            <p className={styles.yearCount}>
+              {shows.length} {shows.length === 1 ? "show" : "shows"}
+            </p>
+          </div>
           <ul className={styles.pastList}>
             {shows.map((show: Show) => (
               <PastShow key={`${show.date}-${show.venue}`} show={show} />

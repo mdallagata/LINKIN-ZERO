@@ -33,6 +33,19 @@
   color: var(--brand);
 }
 
+/* El número de fila arriba de la fecha, entre corchetes y en amarillo: [01], [02]… como el tracklist del CD. */
+.row > .date::before {
+  content: "[" counter(show, decimal-leading-zero) "]";
+  margin-bottom: 0.4rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.0625rem;
+  font-stretch: 62%;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
 .dateLarge .dateDay {
   font-size: clamp(3.5rem, 8vw, 6rem);
 }
@@ -89,8 +102,16 @@
   margin-top: 0.75rem;
 }
 
-.sectionTitle {
+/* Títulos de /shows (Próximo show, Shows anteriores): placas más chicas que
+   la del hero, para que no compitan con ella. */
+h2.sectionTitle {
   margin-bottom: 2.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+/* Shows en la home: menos aire abajo, así Integrantes queda cerca. */
+.listSection {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
 /* Lista de fechas de la home. En celular: fecha a la izquierda y todo lo
@@ -99,7 +120,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: var(--rule);
+  counter-reset: show;
 }
 
 .row {
@@ -112,7 +134,25 @@
   position: relative;
   column-gap: 1rem;
   padding: 1.5rem 0;
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
+  counter-increment: show;
+}
+
+/* Título y lugar de la fila en condensada y mayúsculas, como los flyers. */
+.row .title {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-stretch: 62%;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.row .place {
+  font-size: 1.0625rem;
+  font-stretch: 62%;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .row > .date {
@@ -173,11 +213,13 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 1px solid var(--brand);
-  color: var(--brand);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 1rem;
+  font-stretch: 62%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -226,7 +268,7 @@
   flex-wrap: wrap;
   gap: 3rem clamp(3rem, 8vw, 7rem);
   padding-top: 2rem;
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
 }
 
 .upcomingShow + .upcomingShow {
@@ -254,11 +296,14 @@
 }
 
 .badge {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--brand);
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--brand);
   color: var(--brand);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-stretch: 62%;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* Cronograma del día, debajo de los links del próximo show. */
@@ -269,28 +314,41 @@
 
 .scheduleTitle {
   margin: 0 0 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 1rem;
+  font-stretch: 62%;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
 
+/* Como el cronograma del flyer: [01] hora // qué pasa, en condensada. */
 .scheduleList {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
+  counter-reset: slot;
 }
 
 .slot {
   display: grid;
-  grid-template-columns: 3.75rem minmax(0, 1fr);
-  column-gap: 1rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--hairline);
-  font-size: 0.9375rem;
+  grid-template-columns: 2.5rem 3.75rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: var(--rule);
+  font-size: 1.125rem;
+  font-stretch: 62%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: var(--ink-soft);
+  counter-increment: slot;
+}
+
+.slot::before {
+  content: "[" counter(slot, decimal-leading-zero) "]";
+  font-style: italic;
+  color: var(--brand);
 }
 
 .slotTime {
@@ -317,23 +375,53 @@
 
 .empty {
   padding: 2rem 0;
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
   color: var(--ink-soft);
   font-size: 1.125rem;
 }
 
-/* /shows — anteriores, agrupados por año */
+/* /shows — anteriores, agrupados por año. Cada año abre con una línea
+   amarilla gruesa (entre shows del mismo año la línea es punteada) y el año
+   va en amarillo, distinto de las fechas en blanco. En escritorio el año
+   acompaña el scroll mientras se ven sus shows. */
 .year {
-  border-top: 1px solid var(--hairline);
+  border-top: 3px solid var(--brand);
+}
+
+.year + .year {
+  margin-top: 3.5rem;
+}
+
+.yearHead {
+  padding-top: 1.25rem;
 }
 
 .yearTitle {
   margin: 0;
-  padding-top: 1.5rem;
-  font-family: var(--font-heading), sans-serif;
-  font-size: 2.5rem;
-  font-weight: 400;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-stretch: 62%;
+  font-style: italic;
+  font-weight: 800;
   line-height: 1;
+  color: var(--brand);
+}
+
+.yearTitle::before {
+  content: "[";
+}
+
+.yearTitle::after {
+  content: "]";
+}
+
+.yearCount {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-stretch: 62%;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 
 .pastList {
@@ -350,11 +438,24 @@
 }
 
 .pastShow + .pastShow {
-  border-top: 1px solid var(--hairline);
+  border-top: var(--rule);
 }
 
 .pastMain {
   min-width: 0;
+}
+
+/* Títulos de los shows de /shows en condensada y mayúsculas, como en la home. */
+.pastMain .title,
+.upcomingTitle {
+  font-stretch: 62%;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.pastMain .title {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
 }
 
 .host {
@@ -369,7 +470,10 @@
     grid-template-columns: 12rem minmax(0, 1fr);
   }
 
-  .yearTitle {
+  .yearHead {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+    align-self: start;
     padding-top: 1.75rem;
   }
 

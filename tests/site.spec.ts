@@ -27,7 +27,6 @@ async function scrollToBottom(page: Page): Promise<void> {
 
 const PAGES: { path: string; title: string; h1: string; canonical: string }[] = [
   { path: "/", title: "LINKIN ZERØ", h1: "LINKIN ZERØ", canonical: "https://linkinzero.hyan.dev" },
-  { path: "/members", title: "Integrantes — LINKIN ZERØ", h1: "Integrantes", canonical: "https://linkinzero.hyan.dev/members" },
   { path: "/shows", title: "Shows — LINKIN ZERØ", h1: "Shows", canonical: "https://linkinzero.hyan.dev/shows" },
 ];
 
@@ -53,9 +52,16 @@ test("una ruta que no existe devuelve la página 404", async ({ page }) => {
 test("la navegación lleva a cada página y marca la actual", async ({ page }) => {
   await page.goto("/");
   const nav: Locator = page.getByRole("navigation", { name: "Principal" });
-  await nav.getByRole("link", { name: "Integrantes" }).click();
-  await expect(page).toHaveURL(/\/members$/);
-  await expect(nav.getByRole("link", { name: "Integrantes" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Shows" }).click();
+  await expect(page).toHaveURL(/\/shows$/);
+  await expect(nav.getByRole("link", { name: "Shows" })).toHaveAttribute("aria-current", "page");
+});
+
+test("Integrantes, desde otra página, lleva a la sección de integrantes de la home", async ({ page }) => {
+  await page.goto("/shows");
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Integrantes" }).click();
+  await expect(page).toHaveURL(/\/#integrantes$/);
+  await expect(page.locator("#integrantes")).toBeInViewport();
 });
 
 test("Contratar, desde otra página, lleva a la sección de contrataciones de la home", async ({ page, isMobile }) => {
@@ -187,7 +193,7 @@ test.describe("sin JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("no queda contenido invisible esperando un fade", async ({ page }) => {
-    for (const path of ["/", "/members", "/shows"]) {
+    for (const path of ["/", "/shows"]) {
       await page.goto(path);
       const hidden: number = await page.evaluate(
         (): number =>

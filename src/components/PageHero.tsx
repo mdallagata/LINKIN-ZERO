@@ -18,7 +18,7 @@ export default function PageHero({ title, eyebrow, image, imagePosition }: PageH
       <HeroImage src={image} position={imagePosition} className={styles.shade} />
       <div className={cx("page-container", styles.content)}>
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={cx("plate", styles.title)}>{title}</h1>
       </div>
     </section>
   );

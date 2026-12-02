@@ -15,114 +15,221 @@
   }
 }
 
-/* Oscurece arriba (barra de navegación) y funde con el fondo en la mitad de
-   abajo, donde van el nombre y la próxima fecha. */
+/* La foto (con su degradé y las manchas) se desvanece en el último tramo y
+   deja ver la pared sucia del fondo: así el paso al resto de la página es
+   suave y no un corte contra un color liso. */
+.shade {
+  -webkit-mask: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+/* Oscurece arriba (barra de navegación) y en la mitad de abajo, donde van el
+   logo y la próxima fecha. */
 .shade::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0) 16%, rgba(11, 11, 11, 0) 34%, rgba(11, 11, 11, 0.72) 62%, var(--bg) 86%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+    transparent 16%,
+    transparent 34%,
+    color-mix(in srgb, var(--bg) 74%, transparent) 62%,
+    var(--bg) 88%
+  );
 }
 
+/* Manchas de pintura roja sobre la foto, del lado izquierdo, como la tapa de
+   Reanimation: son los agujeros de la textura de desgaste (lo que queda al
+   restarla de un bloque lleno), recortados con un degradé. Multiplican, así la
+   foto se ve a través. */
+.shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--red);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask:
+    radial-gradient(ellipse 50% 70% at 0% 75%, #000 0 30%, transparent 85%),
+    url("/textures/wear.png") -200px 0 / 2200px repeat,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask:
+    radial-gradient(ellipse 50% 70% at 0% 75%, #000 0 30%, transparent 85%),
+    url("/textures/wear.png") -200px 0 / 2200px repeat,
+    linear-gradient(#000 0 0);
+  mask-composite: intersect, exclude;
+}
+
+/* Por encima de las manchas rojas de la foto. */
 .content {
   position: relative;
+  z-index: 2;
   padding-top: calc(var(--nav-height) + 2rem);
 }
 
+/* [Tributo a LINKIN PARK] Tucumán, Argentina */
 .tagline {
-  margin: 0 0 0.75rem;
-  font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
-  font-weight: 600;
+  margin: 0 0 0.5rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+  font-stretch: 62%;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+/* El h1 es el visor: cuatro esquinas de cámara alrededor del logo. */
 .wordmark {
-  margin: 0 0 0 -0.03em;
-  font-size: clamp(3.5rem, 16vw, 15.5rem);
-  line-height: 0.86;
-  /* Anton en mayúsculas ya viene ajustado: sin el espaciado de los títulos. */
-  white-space: nowrap;
+  width: fit-content;
+  --corner: clamp(1rem, 2.4vw, 2.25rem);
+  --corner-weight: 3px;
+  margin: 0;
+  padding: clamp(0.75rem, 1.8vw, 1.5rem) clamp(0.85rem, 2vw, 1.75rem);
+  line-height: 0;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / var(--corner) var(--corner-weight),
+    linear-gradient(var(--ink) 0 0) 0 0 / var(--corner-weight) var(--corner),
+    linear-gradient(var(--ink) 0 0) 100% 0 / var(--corner) var(--corner-weight),
+    linear-gradient(var(--ink) 0 0) 100% 0 / var(--corner-weight) var(--corner),
+    linear-gradient(var(--ink) 0 0) 0 100% / var(--corner) var(--corner-weight),
+    linear-gradient(var(--ink) 0 0) 0 100% / var(--corner-weight) var(--corner),
+    linear-gradient(var(--ink) 0 0) 100% 100% / var(--corner) var(--corner-weight),
+    linear-gradient(var(--ink) 0 0) 100% 100% / var(--corner-weight) var(--corner);
+  background-repeat: no-repeat;
 }
 
-.wordmarkEnd {
-  color: var(--brand);
+/* Como una pieza de graffiti: letras blancas limpias con contorno negro
+   grueso y un bloque 3D rojo hacia abajo a la derecha, cerrado con otra línea
+   negra. Cada drop-shadow se aplica sobre el resultado del anterior, así el
+   bloque sale de 1px en 1px. Va en un envoltorio porque el filtro no puede
+   estar en el elemento con máscara. */
+.logoInk {
+  --step: 1px;
+  display: block;
+  color: var(--ink);
+  filter: drop-shadow(3px 0 0 var(--ink-dark)) drop-shadow(-3px 0 0 var(--ink-dark)) drop-shadow(0 3px 0 var(--ink-dark)) drop-shadow(0 -3px 0 var(--ink-dark))
+    drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red))
+    drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(var(--step) var(--step) 0 var(--red))
+    drop-shadow(var(--step) var(--step) 0 var(--red)) drop-shadow(2px 2px 0 var(--ink-dark));
 }
 
-/* Franja de la próxima fecha: una fila centrada en escritorio, apilada en
-   celular. Ningún nombre se corta a la mitad: el evento y el lugar van cada
-   uno en su línea, y si falta lugar, el que se acomoda es el texto de la
-   entrada. */
+@media (min-width: 992px) {
+  .logoInk {
+    --step: 1.5px;
+  }
+}
+
+.logo {
+  display: block;
+  width: clamp(15rem, 46vw, 42rem);
+}
+
+/* Franja de la próxima fecha: un ticket rojo como el de los flyers, con el
+   talón claro del código de barras (LZ3R0) a la izquierda. Una fila en
+   escritorio, apilada en celular. Ningún nombre se corta a la mitad: el evento
+   y el lugar van cada uno en su línea, y si falta lugar, el que se acomoda es
+   el texto de la entrada. */
 .strip {
+  --stub: 5.5rem;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-top: clamp(1.75rem, 3vw, 2.75rem);
-  padding: 1.25rem 0 1.5rem;
-  border-top: 1px solid rgba(236, 235, 230, 0.2);
+  gap: 0.3rem;
+  max-width: 62rem;
+  margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
+  padding: 1rem 1.25rem 1.1rem calc(var(--stub) + 1.25rem);
+  background: var(--red);
   color: var(--ink);
+  font-stretch: 62%;
+  font-style: italic;
+  text-transform: uppercase;
   text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.strip::before {
+  content: "LZ3R0";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--stub);
+  padding-bottom: 0.45rem;
+  border-right: 2px dashed rgba(11, 11, 11, 0.45);
+  background: var(--ink) url("/textures/barcode.svg") center 0.6rem / calc(var(--stub) - 1.5rem) min(2.5rem, calc(100% - 2.9rem)) no-repeat;
+  color: var(--ink-dark);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.28em;
 }
 
 .strip:hover {
+  background: #a9161f;
   color: var(--ink);
 }
 
 .stripWhen {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .stripLabel {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--brand);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.stripLabel::before {
+  content: "[";
+}
+
+.stripLabel::after {
+  content: "]";
 }
 
 .stripDate {
-  margin-block: 0.25rem;
+  margin-block: 0.15rem;
   font-family: var(--font-heading), sans-serif;
   font-size: clamp(2rem, 3vw, 2.25rem);
+  font-style: normal;
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .stripMain {
   display: flex;
   flex-direction: column;
-  font-size: 1.0625rem;
-  line-height: 1.4;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .stripMain strong {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .stripMuted {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .stripPlace {
-  color: var(--ink-2);
   text-wrap: balance;
 }
 
 .stripMore {
   align-self: flex-start;
   margin-top: 0.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
-.strip:hover .stripMore {
-  color: var(--brand);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
 /* Invitación a la comunidad, debajo de la próxima fecha y con la misma línea
@@ -132,18 +239,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1.5rem;
+  margin-top: 1rem;
   padding: 0.5rem 0 1.25rem;
-  border-top: 1px solid rgba(236, 235, 230, 0.2);
+  border-top: var(--rule);
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
 
 @media (min-width: 992px) {
   .strip {
+    --stub: 8rem;
     flex-direction: row;
     align-items: center;
-    gap: 2.5rem;
-    padding: 1.75rem 0;
+    gap: 2rem;
+    padding: 1.1rem 1.75rem 1.1rem calc(var(--stub) + 1.75rem);
   }
 
   .stripDate {
@@ -168,8 +277,8 @@
   .stripShow .stripMain {
     align-self: stretch;
     justify-content: center;
-    padding-left: 2.5rem;
-    border-left: 1px solid rgba(236, 235, 230, 0.2);
+    padding-left: 2rem;
+    border-left: 1px solid rgba(236, 235, 230, 0.4);
   }
 
   .stripEntry {

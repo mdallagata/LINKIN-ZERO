@@ -1,48 +1,100 @@
-/* El único bloque de la página con fondo de marca: texto y botones en negro. */
+/* El bloque rojo de la página, como el rojo de la tapa de Reanimation: trama
+   de puntos, manchas suaves y la foto de la banda. Texto hueso. Arriba y abajo
+   se difumina con la pared sucia, igual que la foto del hero (la franja que
+   se funde cae en el padding, lejos del texto). */
 .booking {
+  --fade: clamp(4rem, 8vw, 7rem);
   position: relative;
   overflow: hidden;
-  background: var(--brand);
-  color: var(--bg);
+  -webkit-mask: linear-gradient(180deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask: linear-gradient(180deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  background-color: var(--red);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.14) 1.1px, transparent 1.5px), url("/textures/grime.webp");
+  background-size:
+    7px 7px,
+    900px 900px;
+  color: var(--ink);
 }
 
-/* La Ø pincelada, enorme y cortada por el borde derecho. En pantallas angostas
-   queda detrás del texto, así que baja casi del todo. */
-.mark {
+/* La foto grupal de fondo, multiplicada sobre el rojo (queda como una sombra
+   oscura del lado derecho). Es un botón que la abre completa: el texto va por
+   encima, pero deja pasar los clicks donde no hay nada (ver .content). */
+.photo {
   position: absolute;
-  top: 50%;
-  right: -9rem;
-  width: 42rem;
-  height: 42rem;
-  transform: translateY(-50%);
-  color: var(--bg);
-  opacity: 0.12;
-  pointer-events: none;
+  inset: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 70%);
+  mask: linear-gradient(180deg, transparent, #000 70%);
 }
 
-@media (min-width: 1100px) {
-  .mark {
-    opacity: 1;
+.photo > button {
+  height: 100%;
+  background: transparent;
+}
+
+.photoImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Más clara que el resto de las fotos en blanco y negro: multiplicada sobre el
+   rojo, la versión dura quedaba casi negra. */
+.photo .photoImage {
+  filter: grayscale(1) contrast(1.05) brightness(1.2);
+}
+
+.photoFull {
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+/* En escritorio la foto ocupa la derecha y se funde hacia la izquierda y
+   hacia arriba. */
+@media (min-width: 992px) {
+  .photo {
+    left: auto;
+    width: 60%;
+    opacity: 0.8;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 45%), linear-gradient(180deg, transparent, #000 30%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 45%), linear-gradient(180deg, transparent, #000 30%);
+    mask-composite: intersect;
   }
 }
 
+/* El contenido no toma los clicks del espacio vacío (son de la foto de
+   fondo): solo el texto y los botones, cada uno de su ancho. */
 .content {
   position: relative;
+  z-index: 1;
   padding-block: clamp(5.5rem, 10vw, 9.5rem);
+  pointer-events: none;
+}
+
+.content > * {
+  width: fit-content;
+  pointer-events: auto;
 }
 
 .eyebrow {
   margin: 0 0 1.25rem;
-  font-size: 0.8125rem;
+  font-size: 1rem;
+  font-stretch: 62%;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+/* Texto hueso con los corchetes amarillos (3.2:1 sobre el rojo, suficiente en
+   este tamaño). */
 .title {
-  max-width: 11ch;
-  font-size: clamp(3.25rem, 7.6vw, 7.25rem);
-  line-height: 0.92;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 0.95;
 }
 
 .text {
@@ -54,6 +106,9 @@
 
 .details {
   margin: 1.75rem 0 0;
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-stretch: 62%;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   overflow-wrap: anywhere;
 }

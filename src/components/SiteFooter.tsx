@@ -1,37 +1,21 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import LogoMark from "@/components/LogoMark";
-import { BAND_NAME, COMMUNITY_URL, INSTAGRAM_URL, LEGAL_DISCLAIMER } from "@/data/band";
-import type { NavLink } from "@/data/nav";
-import { BOOKING_LINK, NAV_LINKS } from "@/data/nav";
+import HomeLink from "@/components/HomeLink";
+import Logo from "@/components/Logo";
+import ZeroMark from "@/components/ZeroMark";
+import { BAND_NAME, LEGAL_DISCLAIMER } from "@/data/band";
 import { cx } from "@/lib/cx";
 import styles from "./SiteFooter.module.css";
 
+// El pie: el logo, la Ø como firma a la derecha y la leyenda de tributo. Los
+// links están en el menú de arriba.
 export default function SiteFooter(): ReactNode {
   return (
     <footer className={styles.siteFooter}>
       <div className={cx("page-container", styles.top)}>
-        <Link href="/" className={styles.brand}>
-          <LogoMark className={styles.logo} />
-          {BAND_NAME}
-        </Link>
-        <ul className={styles.links}>
-          {[...NAV_LINKS, BOOKING_LINK].map((link: NavLink) => (
-            <li key={link.href}>
-              <Link href={link.href}>{link.label}</Link>
-            </li>
-          ))}
-          <li>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
-              Comunidad
-            </a>
-          </li>
-        </ul>
+        <HomeLink className={styles.brand} label={`${BAND_NAME} — inicio`}>
+          <Logo className={styles.logo} />
+        </HomeLink>
+        <ZeroMark className={styles.zero} />
       </div>
       <div className="page-container">
         <p className={styles.legal}>

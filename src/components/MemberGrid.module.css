@@ -41,16 +41,19 @@
 
 .name {
   margin: 0;
-  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
-  font-weight: 600;
+  font-size: clamp(1.25rem, 1.6vw, 1.4375rem);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
   line-height: 1.25;
 }
 
 .role {
   margin: 0.4rem 0 0;
-  font-size: 0.75rem;
+  font-size: 1rem;
+  font-stretch: 62%;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brand);
 }

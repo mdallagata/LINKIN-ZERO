@@ -53,12 +53,13 @@ El sitio es **100% estático** (`output: "export"` en `next.config.ts`). Esto im
 - Las miniaturas de los shows son el ancho de 120/240 de la misma foto: no hay que generar thumbs a mano.
 - Retratos de integrantes: 1200×1800 de origen, declarados como 480×720 en `src/data/members.ts`, con `imagePosition` para el encuadre.
 - Las fotos se ven en blanco y negro con CSS (`.photo-bw`): los archivos quedan a color, que es como se ven en las galerías, los modales y las miniaturas de los shows (Fechas en la home y /shows).
-- El logo (la Ø pincelada) está en `public/icons/logo-mark.webp` con el fondo transparente, para usarlo como máscara (`LogoMark`). Sale de `icon-512.png`: si cambia el ícono, hay que regenerarlo.
+- El logo (las letras tipo katakana) está en `public/icons/logo-wordmark.svg`: es el .svg original recortado al borde del dibujo, y se usa como máscara (`Logo`), así toma el color del texto. El favicon (`src/app/icon.png`) y los íconos de la PWA (`public/icons/icon-192.png`, `icon-512.png`) son su última letra, la Ø, en negro y con el fondo transparente. La misma Ø sola está en `public/icons/zero-mark.svg` (`ZeroMark`), en el footer y como el cero del 404.
+- Las texturas sucias del fondo y de los bloques (manchas, grano, desgaste, hexágonos, salpicaduras, rayones, chorreado, código de barras) están en `public/textures/`. Las rasterizadas se generan con `scripts/generate-textures.sh` (ImageMagick); las SVG son archivos fijos.
 - **Portadas de Instagram**: cada publicación embebida necesita su captura en `public/images/instagram/<código>.webp`, que se genera con `pnpm instagram-poster <url>`. Sin portada, el embed se carga solo al entrar en pantalla.
 
 ## Fonts
 
-Two Google fonts are loaded via `next/font/google` in [src/app/layout.tsx](src/app/layout.tsx) and exposed as CSS variables: **Anton** (`--font-heading`, headings/wordmark/dates) and **Archivo** (`--font-body`, variable, body copy and UI, via `$font-family-base` in `bootstrap.scss`).
+Two Google fonts are loaded via `next/font/google` in [src/app/layout.tsx](src/app/layout.tsx) and exposed as CSS variables: **Anton** (`--font-heading`, show dates) and **Archivo** (`--font-body`, variable with the `wdth` axis and italics: body copy and UI via `$font-family-base` in `bootstrap.scss`, and condensed with `font-stretch: 62%` for headings, labels and buttons).
 
 ## Theming
 
@@ -92,7 +93,7 @@ Cada decisión de contenido y layout debe responder a: **¿esto ayuda a vender u
 This is a tribute-band site, not the real LINKIN PARK's — all editable content (band name/tagline, nav links, shows, member bios) lives in [src/data/](src/data/). When editing content:
 
 - **Shows**: una sola lista `SHOWS` en `src/data/shows.ts`, con `date` en formato `AAAA-MM-DD`. No hay que separar próximos de anteriores ni ordenarlos: se calcula al generar el sitio. Fotos con `showPhotos(carpeta, cantidad)`; la publicación de Instagram en `postUrl` (con su portada, ver **Images**). Mientras es próximo, `entry` y `audience` se muestran como badges (entrada, edad). Los links de Instagram de quien nos invitó (`invitedByUrl`) y de las otras bandas del cronograma (`instagramUrl` en cada horario con `band: true`) se usan en /shows y en el JSON-LD.
-- `MemberSection` requires an `imageSrc` (member photo); there is no automatic placeholder-avatar fallback, so every member needs a real photo in `public/images/`.
+- Every member in `src/data/members.ts` needs a real photo in `public/images/` (`imageSrc`): there is no placeholder-avatar fallback.
 - Keep the footer's tribute disclaimer (`LEGAL_DISCLAIMER` in `src/data/band.ts`) — this is a tribute act, not the official band, and the site shouldn't imply otherwise.
 
 ## Tests y formato

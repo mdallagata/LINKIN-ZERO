@@ -20,9 +20,12 @@ const anton: { variable: string } = Anton({
   variable: "--font-heading",
 });
 
-// Archivo es variable: un solo archivo trae todos los pesos.
+// Archivo es variable: un solo archivo trae todos los pesos y, con el eje
+// wdth, también la versión condensada (font-stretch: 62%) de títulos y etiquetas.
 const archivo: { variable: string } = Archivo({
   subsets: ["latin"],
+  axes: ["wdth"],
+  style: ["normal", "italic"],
   variable: "--font-body",
 });
 

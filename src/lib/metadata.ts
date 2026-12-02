@@ -4,7 +4,7 @@ import { BAND_NAME, OG_IMAGE } from "@/data/band";
 type PageMetadataInput = {
   title: string;
   description: string;
-  /** Ruta de la página (ej. "/members"); metadataBase del layout la vuelve absoluta. */
+  /** Ruta de la página (ej. "/shows"); metadataBase del layout la vuelve absoluta. */
   path: string;
 };
 

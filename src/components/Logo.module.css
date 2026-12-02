@@ -1,0 +1,11 @@
+/* logo-wordmark.svg es el .svg original recortado al borde del dibujo: su
+   viewBox mide 4681 × 1601. */
+.logo {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8rem;
+  aspect-ratio: 4681 / 1601;
+  background: currentColor;
+  -webkit-mask: url("/icons/logo-wordmark.svg") center / contain no-repeat;
+  mask: url("/icons/logo-wordmark.svg") center / contain no-repeat;
+}

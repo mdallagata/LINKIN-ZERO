@@ -38,16 +38,15 @@ pnpm instagram-poster <url>   # portada para una publicación de Instagram nueva
 
 ## Estructura
 
-- `src/app/page.tsx` — home (hero con la próxima fecha, quiénes somos, fechas, en vivo, integrantes, contrataciones)
-- `src/app/members/page.tsx` — integrantes de la banda (`/members`)
+- `src/app/page.tsx` — home (hero con la próxima fecha, quiénes somos con un video en vivo, shows, integrantes, contrataciones)
 - `src/app/shows/page.tsx` — historial de shows
 - `src/app/{loading,error,global-error,not-found}.tsx` — estados de carga/error/404
 - `src/app/{robots,sitemap,manifest}.ts` — SEO y PWA
 - `src/app/icon.png` — favicon de la banda
-- `src/components/` — SiteHeader, SiteFooter, MobileBookingBar, HomeHero, PageHero, HeroImage, ShowsSections, MemberGrid, MemberSection, BookingSection, LogoMark, JsonLd, y utilidades de UI (BackToTop, ContactButtons, FadeInImage, InstagramEmbed, LoadingSpinner, y las fotos: PhotoShowcase, ShowPhotos, ShowGalleryButton, ShowPhotoGallery, PhotoModalTrigger, PhotoDialog, ZoomableImage), cada uno con su `.module.css`
+- `src/components/` — SiteHeader, SiteFooter, MobileBookingBar, HomeHero, PageHero, HeroImage, ShowsSections, MemberGrid, BookingSection, Logo, ZeroMark, HomeLink, JsonLd, y utilidades de UI (BackToTop, ContactButtons, FadeInImage, InstagramEmbed, LoadingSpinner, y las fotos: ShowPhotos, ShowGalleryButton, ShowPhotoGallery, PhotoModalTrigger, PhotoDialog, ZoomableImage), cada uno con su `.module.css`
 - `src/data/` — contenido editable: nombre, descripción, datos rápidos y contacto (`band.ts`), navegación y botón Contratar (`nav.ts`), shows (`shows.ts`, una sola lista con fechas `AAAA-MM-DD`), integrantes (`members.ts`), reel de Instagram de la home (`instagram.ts`)
 - `src/lib/` — lógica compartida: metadatos, próximos/anteriores, loader de imágenes, Instagram, tema
-- `scripts/` — generación de fotos redimensionadas y portadas de Instagram
+- `scripts/` — generación de fotos redimensionadas y portadas de Instagram, y texturas sucias (`generate-textures.sh`)
 - `tests/` — tests de Playwright
 
 ## Contacto
